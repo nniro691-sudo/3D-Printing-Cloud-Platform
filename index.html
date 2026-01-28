@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2M 3D打印平台运营策略看板</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .step-active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.5);
+        }
+        .step-inactive {
+            background-color: white;
+            color: #64748b;
+            border-color: #e2e8f0;
+        }
+        .step-inactive:hover {
+            border-color: #93c5fd;
+            background-color: #f0f9ff;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Mermaid Diagram Styling Overrides */
+        .mermaid {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 text-white shadow-lg sticky top-0 z-50 backdrop-blur-sm bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
+                        <i class="fa-solid fa-cube text-white"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-wider">3D·Future <span class="text-blue-400 text-sm font-normal opacity-80">| C2M运营中台</span></span>
+                </div>
+                <div class="hidden md:flex items-center gap-4 text-sm text-slate-400">
+                    <span class="px-3 py-1 bg-slate-800 rounded-full border border-slate-700"><i class="fa-solid fa-shield-halved mr-2 text-green-400"></i>质量把关</span>
+                    <span class="px-3 py-1 bg-slate-800 rounded-full border border-slate-700"><i class="fa-solid fa-lightbulb mr-2 text-yellow-400"></i>创意孵化</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+        
+        <!-- Section 1: Visual Workflow (Mermaid) -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-slate-800 border-l-4 border-blue-500 pl-3">全景业务流程图</h2>
+                <span class="text-sm text-slate-500 bg-white px-3 py-1 rounded-full shadow-sm border border-slate-200">
+                    <i class="fa-solid fa-diagram-project mr-1"></i> 实时渲染
+                </span>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 overflow-hidden relative min-h-[300px]">
+                <div class="absolute top-4 right-4 text-xs text-slate-400 z-10">
+                    * 泳道图：展示用户、平台、农场三端协作
+                </div>
+                <!-- Mermaid Diagram Definition -->
+                <div class="mermaid">
+graph TD
+    %% 定义样式
+    classDef user fill:#eff6ff,stroke:#3b82f6,stroke-width:2px,rx:5,ry:5;
+    classDef platform fill:#fefce8,stroke:#eab308,stroke-width:2px,rx:5,ry:5;
+    classDef farm fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,rx:5,ry:5;
+    classDef data fill:#faf5ff,stroke:#a855f7,stroke-width:2px,stroke-dasharray: 5 5,rx:5,ry:5;
+
+    %% --- 区域1：用户端 ---
+    subgraph UserSide [用户端：需求激发]
+        direction TB
+        U_Kids([孩子: 涂鸦/创作]) -->|神笔马良| Action_Pay[家长: 下单/支付]
+        Hooks[运营钩子: 课程/首单] -.->|刺激| Action_Pay
+    end
+
+    %% --- 区域2：平台端 ---
+    subgraph PlatformSide [平台端：智能调度]
+        direction TB
+        Order_In(订单接入)
+        Logic_Dispatch{智能分发算法}
+        Logic_Split[智能拆单系统]
+    end
+
+    %% --- 区域3：供应端 ---
+    subgraph SupplySide [供应端：农场执行]
+        direction TB
+        Farm_Pool[认证农场池]
+        Process_Print[接单生产] --> Process_Cam[云监工/摄影]
+        Process_Cam --> Process_QC[AI+人工质检]
+        Process_QC -->|合格| Process_Ship[统一包装发货]
+    end
+
+    %% --- 区域4：数据闭环 ---
+    subgraph DataLoop [数据运营]
+        KPI_Monitor[驾驶舱监控]
+        Warning[产能/耗材预警]
+    end
+
+    %% --- 连接 ---
+    Action_Pay --> Order_In
+    Order_In --> Logic_Dispatch
+    Logic_Dispatch -->|匹配最优| Farm_Pool
+    Logic_Dispatch -->|复杂单| Logic_Split --> Farm_Pool
+    
+    Process_Ship -->|物流| U_Kids
+    Process_Cam -.->|分享素材| Action_Pay
+    
+    Process_Print -.-> KPI_Monitor
+    KPI_Monitor -.->|优胜劣汰| Farm_Pool
+
+    %% 样式应用
+    class U_Kids,Action_Pay,Hooks user;
+    class Order_In,Logic_Dispatch,Logic_Split platform;
+    class Farm_Pool,Process_Print,Process_Cam,Process_QC,Process_Ship farm;
+    class KPI_Monitor,Warning data;
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Strategy Details -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-slate-800 border-l-4 border-indigo-500 pl-3">运营策略详情</h2>
+                <div class="text-sm text-slate-500">点击下方卡片查看细节</div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <button onclick="updateView('user')" id="btn-user" class="step-card p-4 rounded-xl border transition-all duration-200 flex flex-col items-center gap-2 group">
+                    <i class="fa-solid fa-users text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-bold">1. 用户端</span>
+                    <span class="text-xs opacity-70">增长与转化</span>
+                </button>
+                <button onclick="updateView('platform')" id="btn-platform" class="step-card p-4 rounded-xl border transition-all duration-200 flex flex-col items-center gap-2 group">
+                    <i class="fa-solid fa-network-wired text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-bold">2. 平台端</span>
+                    <span class="text-xs opacity-70">调度与规则</span>
+                </button>
+                <button onclick="updateView('supply')" id="btn-supply" class="step-card p-4 rounded-xl border transition-all duration-200 flex flex-col items-center gap-2 group">
+                    <i class="fa-solid fa-industry text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-bold">3. 供应端</span>
+                    <span class="text-xs opacity-70">生产与品控</span>
+                </button>
+                <button onclick="updateView('data')" id="btn-data" class="step-card p-4 rounded-xl border transition-all duration-200 flex flex-col items-center gap-2 group">
+                    <i class="fa-solid fa-chart-line text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-bold">4. 数据端</span>
+                    <span class="text-xs opacity-70">监控与闭环</span>
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div id="content-area" class="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 min-h-[300px]">
+                <!-- Dynamic Content Loaded Here -->
+            </div>
+        </section>
+
+        <!-- Section 3: Strategic Summary -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-800 text-slate-100 p-6 rounded-xl relative overflow-hidden group">
+                <div class="absolute right-0 top-0 opacity-10 transform translate-x-1/4 -translate-y-1/4">
+                    <i class="fa-solid fa-arrow-trend-up text-9xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4 flex items-center"><span class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center mr-2 text-sm">上</span> 向上管理 (母平台)</h3>
+                <ul class="space-y-3 text-sm text-slate-300 relative z-10">
+                    <li class="flex items-start"><i class="fa-solid fa-check text-green-400 mt-1 mr-2"></i>索要流量入口</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check text-green-400 mt-1 mr-2"></i>嵌入STEM课程体系</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check text-green-400 mt-1 mr-2"></i>打造教育闭环</li>
+                </ul>
+            </div>
+
+            <div class="bg-white text-slate-800 p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden group">
+                <div class="absolute right-0 top-0 opacity-5 transform translate-x-1/4 -translate-y-1/4">
+                    <i class="fa-solid fa-list-check text-9xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4 flex items-center text-blue-600"><span class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-2 text-sm">下</span> 向下管理 (农场)</h3>
+                <ul class="space-y-3 text-sm text-slate-600 relative z-10">
+                    <li class="flex items-start"><i class="fa-solid fa-caret-right text-blue-500 mt-1 mr-2"></i>SOP控制非标质量</li>
+                    <li class="flex items-start"><i class="fa-solid fa-caret-right text-blue-500 mt-1 mr-2"></i>优胜劣汰分级机制</li>
+                    <li class="flex items-start"><i class="fa-solid fa-caret-right text-blue-500 mt-1 mr-2"></i>统一物料与服务标准</li>
+                </ul>
+            </div>
+
+            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-6 rounded-xl shadow-md relative overflow-hidden">
+                <div class="absolute right-0 top-0 opacity-20 transform translate-x-1/4 -translate-y-1/4">
+                    <i class="fa-solid fa-rocket text-9xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4 flex items-center"><span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mr-2 text-sm">外</span> 对外价值 (用户)</h3>
+                <div class="relative z-10 h-full flex flex-col justify-center py-2">
+                    <div class="text-3xl font-bold mb-2">售卖“想象力”</div>
+                    <div class="text-sm opacity-90 tracking-wide">& 教育成果实体化交付</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-slate-400 text-sm mt-12 mb-4">
+            &copy; 2024 C2M Strategy Dashboard. Generated for Business Planning.
+        </footer>
+    </main>
+
+    <!-- Load Mermaid -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Sans SC'
+        });
+    </script>
+
+    <!-- Content Logic -->
+    <script>
+        const contentData = {
+            user: {
+                title: "用户增长策略：营造“造物主”的成就感",
+                color: "blue",
+                sections: [
+                    {
+                        title: "针对孩子 (使用者)",
+                        icon: "fa-child-reaching",
+                        items: [
+                            { head: "神笔马良玩法", desc: "涂鸦/手绘一键生成3D模型，让画作变现实。" },
+                            { head: "持续吸引力", desc: "IP联名、盲盒机制、战队设计大赛、线上勋章。" },
+                            { head: "仪式感交付", desc: "开箱附赠印有孩子名字的“首席设计师证书”。" }
+                        ]
+                    },
+                    {
+                        title: "针对家长 (买单者)",
+                        icon: "fa-user-tie",
+                        items: [
+                            { head: "教育闭环", desc: "几何/物理课作品实体化，将消费转化为“教学成果”。" },
+                            { head: "成长档案", desc: "实体化记录孩子各年龄段的创造力发展。" },
+                            { head: "安全背书", desc: "强调PLA玉米淀粉提取，无毒无味，通过安全认证。" }
+                        ]
+                    },
+                    {
+                        title: "运营钩子 (转化)",
+                        icon: "fa-magnet",
+                        items: [
+                            { head: "拉新", desc: "首单体验价 / 报课赠送免费打印券。" },
+                            { head: "促活裂变", desc: "拼团打印（如：全班一起打印太阳系模型）。" }
+                        ]
+                    }
+                ]
+            },
+            platform: {
+                title: "平台调度：算法驱动的智能分发",
+                color: "yellow",
+                sections: [
+                    {
+                        title: "农场准入与分级",
+                        icon: "fa-certificate",
+                        items: [
+                            { head: "硬性认证", desc: "必须使用指定环保PLA耗材，机器精度需通过测试模型验证。" },
+                            { head: "能力标签", desc: "打标：双色打印、高精度手办、异形件处理能力。" },
+                            { head: "分级激励", desc: "动态评分系统（好评/响应），高分农场优先获得高客单价订单。" }
+                        ]
+                    },
+                    {
+                        title: "智能派单算法",
+                        icon: "fa-microchip",
+                        items: [
+                            { head: "核心原则", desc: "地理位置优先（物流快） + 负载均衡（避免爆单） + 能力匹配。" },
+                            { head: "智能拆单", desc: "复杂订单（多材质/多部件）自动拆分给不同专业农场并行生产。" }
+                        ]
+                    }
+                ]
+            },
+            supply: {
+                title: "供应链管理：可视化与标准化",
+                color: "green",
+                sections: [
+                    {
+                        title: "生产透明化",
+                        icon: "fa-video",
+                        items: [
+                            { head: "云监工", desc: "接入摄像头，用户可看实时画面或生成延时摄影视频（便于分享）。" },
+                            { head: "生产SOP", desc: "严格的操作规范，确保每一层打印质量。" }
+                        ]
+                    },
+                    {
+                        title: "交付标准化",
+                        icon: "fa-box-open",
+                        items: [
+                            { head: "前置质检", desc: "农场上传多角度成品照，AI+人工后台审核通过后方可发货。" },
+                            { head: "统一包装", desc: "平台提供统一物料（箱子、贴纸、信），确保品牌体验一致性。" }
+                        ]
+                    }
+                ]
+            },
+            data: {
+                title: "数据运营：驾驶舱与供应链预警",
+                color: "purple",
+                sections: [
+                    {
+                        title: "核心监控指标 (KPIs)",
+                        icon: "fa-gauge-high",
+                        items: [
+                            { head: "履约时效", desc: "从下单到发货的平均时长（小时）。" },
+                            { head: "一次良品率", desc: "用户一次性满意收货的比例。" },
+                            { head: "失败率归因", desc: "分析哪些模型易失败，反向优化模型库结构。" }
+                        ]
+                    },
+                    {
+                        title: "前瞻性运营",
+                        icon: "fa-radar",
+                        items: [
+                            { head: "耗材集采预测", desc: "根据历史数据预测热门颜色，组织集采降低成本。" },
+                            { head: "产能熔断", desc: "区域订单激增自动预警，引导导流至周边低负载农场。" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function updateView(key) {
+            const data = contentData[key];
+            const contentArea = document.getElementById('content-area');
+            
+            // Update Buttons State
+            ['user', 'platform', 'supply', 'data'].forEach(id => {
+                const btn = document.getElementById('btn-' + id);
+                if (id === key) {
+                    btn.className = `step-card p-4 rounded-xl border flex flex-col items-center gap-2 step-active scale-105 shadow-md`;
+                    // Apply dynamic border colors for active state
+                    if(key === 'platform') btn.style.backgroundColor = '#eab308'; // yellow-500
+                    if(key === 'platform') btn.style.borderColor = '#eab308';
+                    
+                    if(key === 'supply') btn.style.backgroundColor = '#22c55e'; // green-500
+                    if(key === 'supply') btn.style.borderColor = '#22c55e';
+                    
+                    if(key === 'data') btn.style.backgroundColor = '#9333ea'; // purple-600
+                    if(key === 'data') btn.style.borderColor = '#9333ea';
+                    
+                    if(key === 'user') btn.style.backgroundColor = '#3b82f6'; // blue-500
+                } else {
+                    btn.className = `step-card p-4 rounded-xl border flex flex-col items-center gap-2 step-inactive bg-white hover:bg-slate-50 cursor-pointer`;
+                    btn.style.backgroundColor = '';
+                    btn.style.borderColor = '';
+                }
+            });
+
+            // Generate Content HTML
+            let html = `
+                <div class="fade-in">
+                    <div class="flex items-center gap-3 mb-8 border-b border-gray-100 pb-4">
+                        <div class="w-2 h-8 rounded bg-${data.color}-500"></div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">${data.title}</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            `;
+
+            data.sections.forEach(section => {
+                html += `
+                    <div class="bg-slate-50/80 rounded-xl p-6 border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-3 mb-5 text-${data.color}-600">
+                            <div class="w-8 h-8 rounded-lg bg-${data.color}-100 flex items-center justify-center">
+                                <i class="fa-solid ${section.icon}"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-700">${section.title}</h3>
+                        </div>
+                        <ul class="space-y-5">
+                `;
+                
+                section.items.forEach(item => {
+                    html += `
+                        <li class="relative pl-4 border-l-2 border-${data.color}-200">
+                            <span class="block font-bold text-slate-700 text-sm mb-1">${item.head}</span>
+                            <p class="text-sm text-slate-500 leading-relaxed">${item.desc}</p>
+                        </li>
+                    `;
+                });
+
+                html += `</ul></div>`;
+            });
+
+            html += `</div></div>`;
+            contentArea.innerHTML = html;
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            updateView('user');
+        });
+    </script>
+</body>
+</html>
